@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stinga Enerji A.Ş. — Yerli ve Milli Teknoloji</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* Brand colors from corporate identity */
+    --green:       #11855B;   /* Pantone 347 C  R:17  G:133 B:91  */
+    --green-light: #15a070;
+    --green-dark:  #0d6647;
+    --green-glow:  rgba(17,133,91,0.15);
+    --green-glow2: rgba(17,133,91,0.08);
+
+    --navy:        #2F3C6E;   /* Pantone 661 C  R:47  G:60  B:110 */
+    --navy-light:  #3d4e8a;
+    --navy-dark:   #1e2748;
+    --navy-deeper: #141b38;
+
+    --white:       #ffffff;
+    --off-white:   #f4f7f5;
+    --muted:       rgba(255,255,255,0.55);
+    --muted2:      rgba(255,255,255,0.28);
+    --border:      rgba(255,255,255,0.09);
+    --border-g:    rgba(17,133,91,0.25);
+
+    --surface:     #1a2240;
+    --surface2:    #212d52;
+    --surface3:    #19233e;
+
+    --font-d: 'Syne', sans-serif;
+    --font-b: 'DM Sans', sans-serif;
+    --radius: 16px;
+    --radius-lg: 24px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--navy-deeper);
+    color: var(--white);
+    font-family: var(--font-b);
+    font-weight: 300;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+  ::-webkit-scrollbar { width: 3px; }
+  ::-webkit-scrollbar-track { background: var(--navy-deeper); }
+  ::-webkit-scrollbar-thumb { background: var(--green); border-radius: 2px; }
+
+  /* ═══ NAV ═══ */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+    height: 74px;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 4vw;
+    background: rgba(20, 27, 56, 0.88);
+    backdrop-filter: blur(22px);
+    border-bottom: 1px solid var(--border);
+    transition: background .3s;
+  }
+  nav.scrolled { background: rgba(14, 19, 42, 0.97); }
+
+  .nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .nav-logo img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
+  .nav-logo-text { font-family: var(--font-d); font-weight: 800; font-size: 1.15rem; letter-spacing: -0.01em; color: var(--white); line-height: 1.1; }
+  .nav-logo-sub { font-size: 0.62rem; font-weight: 400; color: var(--green-light); letter-spacing: 0.08em; text-transform: uppercase; }
+
+  .nav-links { display: flex; align-items: center; gap: 2px; list-style: none; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none; font-size: 0.84rem;
+    font-weight: 400; padding: 8px 14px; border-radius: 10px; transition: all .2s; white-space: nowrap;
+  }
+  .nav-links a:hover { color: var(--white); background: var(--surface2); }
+  .nav-cta {
+    background: var(--green) !important; color: white !important;
+    font-weight: 500 !important; padding: 9px 22px !important; border-radius: 10px !important;
+    transition: all .2s !important;
+  }
+  .nav-cta:hover { background: var(--green-light) !important; transform: translateY(-1px); box-shadow: 0 8px 24px rgba(17,133,91,0.4) !important; }
+  .nav-toggle { display: none; background: none; border: none; cursor: pointer; color: var(--white); font-size: 1.4rem; }
+
+  /* ═══ HERO ═══ */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 55% 45%;
+    align-items: center;
+    padding: 100px 4vw 80px;
+    gap: 40px;
+    position: relative; overflow: hidden;
+  }
+
+  /* Radial glow background */
+  .hero::before {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(ellipse 55% 70% at 80% 45%, rgba(17,133,91,0.13) 0%, transparent 65%),
+      radial-gradient(ellipse 40% 50% at 10% 80%, rgba(47,60,110,0.6) 0%, transparent 60%);
+  }
+  /* Animated grid */
+  .hero-grid {
+    position: absolute; inset: 0; pointer-events: none;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+    background-size: 55px 55px;
+    mask-image: radial-gradient(ellipse 90% 90% at 50% 50%, black 20%, transparent 80%);
+  }
+
+  .hero-content { position: relative; z-index: 2; }
+
+  .hero-pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(17,133,91,0.15);
+    border: 1px solid rgba(17,133,91,0.35);
+    border-radius: 100px; padding: 7px 18px;
+    font-size: 0.76rem; color: #4ecf9a; font-weight: 500;
+    letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 30px;
+  }
+  .pill-dot { width: 6px; height: 6px; background: #4ecf9a; border-radius: 50%; animation: blink 2s ease-in-out infinite; }
+  @keyframes blink { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(.7)} }
+
+  .hero h1 {
+    font-family: var(--font-d);
+    font-size: clamp(2.8rem, 4.8vw, 5rem);
+    font-weight: 800; line-height: 1.04; letter-spacing: -0.04em;
+    margin-bottom: 26px;
+  }
+  .hero h1 .accent { color: var(--green-light); }
+  .hero h1 .dim { color: var(--muted); }
+
+  .hero-desc { font-size: 1rem; color: var(--muted); max-width: 500px; line-height: 1.75; margin-bottom: 40px; }
+
+  .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn-g {
+    background: var(--green); color: white; text-decoration: none;
+    padding: 14px 30px; border-radius: 12px; border: none; cursor: pointer;
+    font-family: var(--font-b); font-size: .93rem; font-weight: 500;
+    display: inline-flex; align-items: center; gap: 9px; transition: all .25s;
+  }
+  .btn-g:hover { background: var(--green-light); transform: translateY(-2px); box-shadow: 0 14px 36px rgba(17,133,91,0.38); }
+  .btn-outline {
+    background: transparent; color: var(--white); text-decoration: none;
+    padding: 14px 30px; border-radius: 12px; border: 1px solid var(--border);
+    font-family: var(--font-b); font-size: .93rem; font-weight: 400;
+    display: inline-flex; align-items: center; gap: 9px; transition: all .25s;
+  }
+  .btn-outline:hover { border-color: var(--green); color: var(--green-light); background: var(--green-glow); }
+
+  /* Hero right — stats */
+  .hero-right { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 16px; }
+  .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 28px 22px;
+    transition: all .3s;
+    position: relative; overflow: hidden;
+  }
+  .stat-card::after {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--green), transparent);
+    opacity: 0; transition: opacity .3s;
+  }
+  .stat-card:hover { border-color: var(--border-g); transform: translateY(-3px); box-shadow: 0 16px 40px rgba(0,0,0,0.35); }
+  .stat-card:hover::after { opacity: 1; }
+  .stat-n { font-family: var(--font-d); font-size: 2.6rem; font-weight: 800; color: var(--green-light); line-height: 1; margin-bottom: 5px; }
+  .stat-l { font-size: 0.78rem; color: var(--muted); letter-spacing: .02em; }
+
+  .feature-strip {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 22px 26px;
+    display: flex; align-items: center; gap: 18px;
+  }
+  .f-icon {
+    width: 50px; height: 50px; flex-shrink: 0;
+    background: var(--green-glow);
+    border: 1px solid rgba(17,133,91,0.3);
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center; font-size: 1.4rem;
+  }
+  .f-title { font-weight: 600; font-size: .93rem; margin-bottom: 3px; }
+  .f-sub { font-size: .8rem; color: var(--muted); }
+
+  /* ═══ TICKER ═══ */
+  .ticker {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: var(--surface3);
+    padding: 16px 0; overflow: hidden;
+  }
+  .ticker-track { display: flex; gap: 56px; animation: tick 28s linear infinite; white-space: nowrap; }
+  @keyframes tick { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+  .t-item { display: flex; align-items: center; gap: 12px; font-size: .8rem; font-weight: 500; letter-spacing: .07em; text-transform: uppercase; color: var(--muted2); flex-shrink: 0; }
+  .t-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--green); flex-shrink: 0; }
+
+  /* ═══ SECTION BASE ═══ */
+  section { padding: 96px 4vw; }
+  .s-label { font-size: .72rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--green-light); margin-bottom: 14px; }
+  .s-title { font-family: var(--font-d); font-size: clamp(1.9rem, 3.2vw, 3rem); font-weight: 800; line-height: 1.1; letter-spacing: -.03em; margin-bottom: 18px; }
+  .s-desc { font-size: .97rem; color: var(--muted); max-width: 560px; line-height: 1.75; margin-bottom: 52px; }
+  .hl { color: var(--green-light); }
+  .divider { height: 1px; background: var(--border); }
+
+  /* ═══ ABOUT ═══ */
+  .about-section { background: var(--navy-dark); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+  .info-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius-lg); padding: 24px 22px;
+    display: flex; align-items: flex-start; gap: 16px; transition: border-color .25s;
+  }
+  .info-card:hover { border-color: var(--border-g); }
+  .ic-icon {
+    width: 44px; height: 44px; flex-shrink: 0;
+    background: var(--green-glow); border: 1px solid rgba(17,133,91,0.25);
+    border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
+  }
+  .ic-title { font-family: var(--font-d); font-weight: 700; font-size: .9rem; margin-bottom: 5px; }
+  .ic-body { font-size: .83rem; color: var(--muted); line-height: 1.6; }
+
+  /* ═══ SERVICES ═══ */
+  .svc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .svc-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius-lg); padding: 34px 28px;
+    transition: all .3s; position: relative; overflow: hidden; cursor: pointer;
+  }
+  .svc-card::before {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--green), var(--green-light));
+    transform: scaleX(0); transition: transform .3s; transform-origin: left;
+  }
+  .svc-card:hover { border-color: var(--border-g); transform: translateY(-5px); box-shadow: 0 20px 50px rgba(0,0,0,.45); }
+  .svc-card:hover::before { transform: scaleX(1); }
+  .svc-icon { width: 54px; height: 54px; background: var(--green-glow); border: 1px solid rgba(17,133,91,0.25); border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.45rem; margin-bottom: 22px; }
+  .svc-card h3 { font-family: var(--font-d); font-size: 1.05rem; font-weight: 700; margin-bottom: 11px; }
+  .svc-card p { font-size: .86rem; color: var(--muted); line-height: 1.65; }
+
+  /* ═══ TECHNOLOGY ═══ */
+  .tech-bg { background: var(--navy-dark); }
+  .tech-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: start; }
+  .tech-tags { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 36px; }
+  .tag {
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 8px; padding: 6px 14px; font-size: .78rem; color: var(--muted); cursor: default; transition: all .2s;
+  }
+  .tag:hover { border-color: var(--border-g); color: var(--green-light); background: var(--green-glow2); }
+  .tech-rows { display: flex; flex-direction: column; gap: 3px; }
+  .tech-row {
+    display: flex; align-items: center; gap: 14px; padding: 16px 20px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px; transition: all .22s; cursor: pointer;
+  }
+  .tech-row:hover { border-color: var(--border-g); background: var(--surface2); }
+  .tr-icon { width: 36px; height: 36px; flex-shrink: 0; background: var(--green-glow); border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 1rem; }
+  .tr-title { font-size: .88rem; font-weight: 500; flex: 1; }
+  .tr-arrow { color: var(--muted2); transition: all .2s; }
+  .tech-row:hover .tr-arrow { color: var(--green-light); transform: translateX(4px); }
+
+  /* ═══ PROJECTS ═══ */
+  .proj-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .proj-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius-lg); overflow: hidden; transition: all .3s; cursor: pointer;
+  }
+  .proj-card:hover { border-color: var(--border-g); transform: translateY(-4px); box-shadow: 0 20px 50px rgba(0,0,0,.45); }
+  .proj-img { height: 210px; overflow: hidden; position: relative; }
+  .proj-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; filter: brightness(.78) saturate(.8); }
+  .proj-card:hover .proj-img img { transform: scale(1.06); filter: brightness(.88); }
+  .proj-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, rgba(14,19,42,.75) 100%); }
+  .proj-badge { position: absolute; top: 14px; left: 14px; background: rgba(17,133,91,.9); color: white; font-size: .7rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; padding: 5px 12px; border-radius: 6px; }
+  .proj-body { padding: 26px; }
+  .proj-body h3 { font-family: var(--font-d); font-size: 1rem; font-weight: 700; margin-bottom: 7px; }
+  .proj-body p { font-size: .84rem; color: var(--muted); line-height: 1.6; }
+
+  /* ═══ FAQ ═══ */
+  .faq-bg { background: var(--navy-dark); }
+  .faq-layout { display: grid; grid-template-columns: 1fr 2fr; gap: 80px; align-items: start; }
+  .faq-list { display: flex; flex-direction: column; gap: 4px; }
+  .faq-item { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; transition: border-color .25s; }
+  .faq-item.open { border-color: var(--border-g); }
+  .faq-btn { width: 100%; text-align: left; background: none; border: none; cursor: pointer; padding: 20px 22px; display: flex; align-items: center; justify-content: space-between; gap: 14px; color: var(--white); font-family: var(--font-b); font-size: .9rem; font-weight: 500; line-height: 1.4; }
+  .faq-icon { width: 26px; height: 26px; flex-shrink: 0; background: var(--surface2); border-radius: 7px; display: flex; align-items: center; justify-content: center; font-size: .95rem; color: var(--green-light); transition: all .25s; }
+  .faq-item.open .faq-icon { background: var(--green); color: white; transform: rotate(45deg); }
+  .faq-ans { padding: 0 22px; max-height: 0; overflow: hidden; transition: all .35s ease; font-size: .85rem; color: var(--muted); line-height: 1.72; }
+  .faq-item.open .faq-ans { max-height: 380px; padding: 0 22px 20px; }
+
+  /* ═══ NEWS ═══ */
+  .news-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .news-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius-lg); overflow: hidden; transition: all .3s;
+    display: flex; flex-direction: column; cursor: pointer;
+  }
+  .news-card:hover { border-color: var(--border-g); transform: translateY(-4px); }
+  .news-img { height: 172px; overflow: hidden; }
+  .news-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; filter: brightness(.72) saturate(.75); }
+  .news-card:hover .news-img img { transform: scale(1.05); filter: brightness(.84); }
+  .news-body { padding: 22px; flex: 1; display: flex; flex-direction: column; }
+  .news-date { font-size: .72rem; color: var(--green-light); font-weight: 600; margin-bottom: 9px; letter-spacing: .04em; }
+  .news-card h3 { font-family: var(--font-d); font-size: .92rem; font-weight: 700; line-height: 1.35; margin-bottom: 9px; }
+  .news-card p { font-size: .82rem; color: var(--muted); line-height: 1.62; flex: 1; margin-bottom: 14px; }
+  .news-link { font-size: .8rem; color: var(--green-light); font-weight: 500; text-decoration: none; display: flex; align-items: center; gap: 6px; transition: gap .2s; }
+  .news-link:hover { gap: 10px; }
+
+  /* ═══ CONTACT ═══ */
+  .contact-bg { background: var(--navy-dark); }
+  .contact-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: start; }
+  .contact-cards { display: flex; flex-direction: column; gap: 14px; }
+  .cc {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+    padding: 20px 22px; display: flex; align-items: flex-start; gap: 14px; transition: border-color .25s;
+  }
+  .cc:hover { border-color: var(--border-g); }
+  .cc-icon { width: 42px; height: 42px; flex-shrink: 0; background: var(--green-glow); border: 1px solid rgba(17,133,91,0.2); border-radius: 11px; display: flex; align-items: center; justify-content: center; font-size: 1rem; }
+  .cc-lbl { font-size: .7rem; color: var(--muted2); letter-spacing: .07em; text-transform: uppercase; margin-bottom: 3px; }
+  .cc-val { font-size: .9rem; line-height: 1.5; }
+
+  .contact-form { display: flex; flex-direction: column; gap: 14px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .fi, .fa {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 11px;
+    padding: 13px 17px; color: var(--white); font-family: var(--font-b); font-size: .88rem;
+    width: 100%; outline: none; transition: border-color .25s; resize: none;
+  }
+  .fi::placeholder, .fa::placeholder { color: var(--muted2); }
+  .fi:focus, .fa:focus { border-color: var(--green); }
+  .fa { height: 124px; }
+
+  /* ═══ FOOTER ═══ */
+  footer { background: var(--navy-deeper); border-top: 1px solid var(--border); padding: 60px 4vw 28px; }
+  .ft-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 36px; margin-bottom: 44px; }
+  .ft-brand p { font-size: .85rem; color: var(--muted); line-height: 1.7; margin-top: 14px; max-width: 300px; }
+  .ft-col h4 { font-family: var(--font-d); font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 18px; }
+  .ft-col ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+  .ft-col ul li a { font-size: .85rem; color: var(--muted); text-decoration: none; transition: color .2s; }
+  .ft-col ul li a:hover { color: var(--green-light); }
+  .ft-bottom { border-top: 1px solid var(--border); padding-top: 24px; display: flex; align-items: center; justify-content: space-between; font-size: .78rem; color: var(--muted2); }
+
+  .socials { display: flex; gap: 9px; margin-top: 22px; }
+  .soc {
+    width: 36px; height: 36px; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 9px; display: flex; align-items: center; justify-content: center;
+    color: var(--muted); text-decoration: none; font-size: .85rem; transition: all .2s;
+  }
+  .soc:hover { background: var(--green); border-color: var(--green); color: white; }
+
+  /* ═══ ANIMATIONS ═══ */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity .65s ease, transform .65s ease; }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+
+  /* ═══ RESPONSIVE ═══ */
+  @media (max-width: 1024px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: grid; grid-template-columns: 1fr 1fr; }
+    .feature-strip { grid-column: 1/-1; }
+    .about-grid, .tech-grid, .contact-layout, .faq-layout { grid-template-columns: 1fr; gap: 40px; }
+    .svc-grid { grid-template-columns: 1fr 1fr; }
+    .ft-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .nav-toggle { display: block; }
+    .hero { padding: 96px 5vw 56px; }
+    .hero h1 { font-size: 2.5rem; }
+    .hero-right { display: flex; flex-direction: column; }
+    .svc-grid, .proj-grid, .news-grid, .ft-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══ -->
+<nav id="nav">
+  <a href="#" class="nav-logo">
+    <img src="logo.png" alt="Stinga Logo">
+    <div>
+      <div class="nav-logo-text">STİNGA</div>
+      <div class="nav-logo-sub">Enerji A.Ş.</div>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#hakkimizda">Hakkımızda</a></li>
+    <li><a href="#hizmetler">Hizmetler</a></li>
+    <li><a href="#teknoloji">Teknoloji</a></li>
+    <li><a href="#projeler">Projeler</a></li>
+    <li><a href="#haberler">Haberler</a></li>
+    <li><a href="#iletisim" class="nav-cta">İletişim</a></li>
+  </ul>
+  <button class="nav-toggle" onclick="toggleMenu()">☰</button>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero" id="top">
+  <div class="hero-grid"></div>
+
+  <div class="hero-content">
+    <div class="hero-pill"><div class="pill-dot"></div>134 Ülkede Patentli</div>
+
+    <h1>
+      Enerjinin<br>
+      <span class="accent">Geleceğini</span><br>
+      <span class="dim">Yazıyoruz</span>
+    </h1>
+
+    <p class="hero-desc">
+      Kurucu Şenol Faik Özyaman'ın 15 yıllık Ar-Ge çalışmasıyla geliştirilen emisyonsuz yanma teknolojisi — %100 yerli, 134 ülkede tescilli.
+    </p>
+
+    <div class="hero-btns">
+      <a href="#teknoloji" class="btn-g">Teknolojiyi Keşfet →</a>
+      <a href="#iletisim" class="btn-outline">İletişime Geç</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="stat-grid">
+      <div class="stat-card reveal"><div class="stat-n">134</div><div class="stat-l">Ülkede Patent</div></div>
+      <div class="stat-card reveal" style="transition-delay:.1s"><div class="stat-n">15+</div><div class="stat-l">Yıl Ar-Ge</div></div>
+      <div class="stat-card reveal" style="transition-delay:.2s"><div class="stat-n">%100</div><div class="stat-l">Yerli Üretim</div></div>
+      <div class="stat-card reveal" style="transition-delay:.3s"><div class="stat-n">0</div><div class="stat-l">Emisyon</div></div>
+    </div>
+    <div class="feature-strip reveal" style="transition-delay:.4s">
+      <div class="f-icon">🔥</div>
+      <div>
+        <div class="f-title">Emisyonsuz Yanma Teknolojisi</div>
+        <div class="f-sub">Tüm zehirli gazları yakar · Karbon ayak izini sıfıra indirir</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <div class="t-item"><div class="t-dot"></div>Kazan Teknolojileri</div>
+    <div class="t-item"><div class="t-dot"></div>Emisyonsuz Yanma</div>
+    <div class="t-item"><div class="t-dot"></div>Madencilik Faaliyetleri</div>
+    <div class="t-item"><div class="t-dot"></div>Aktif Karbon Üretimi</div>
+    <div class="t-item"><div class="t-dot"></div>Endüstriyel Makine</div>
+    <div class="t-item"><div class="t-dot"></div>Kurutma Teknolojisi</div>
+    <div class="t-item"><div class="t-dot"></div>134 Ülke Patent</div>
+    <div class="t-item"><div class="t-dot"></div>Stinga Teknolojileri</div>
+    <div class="t-item"><div class="t-dot"></div>Kazan Teknolojileri</div>
+    <div class="t-item"><div class="t-dot"></div>Emisyonsuz Yanma</div>
+    <div class="t-item"><div class="t-dot"></div>Madencilik Faaliyetleri</div>
+    <div class="t-item"><div class="t-dot"></div>Aktif Karbon Üretimi</div>
+    <div class="t-item"><div class="t-dot"></div>Endüstriyel Makine</div>
+    <div class="t-item"><div class="t-dot"></div>Kurutma Teknolojisi</div>
+    <div class="t-item"><div class="t-dot"></div>134 Ülke Patent</div>
+    <div class="t-item"><div class="t-dot"></div>Stinga Teknolojileri</div>
+  </div>
+</div>
+
+<!-- ═══ ABOUT ═══ -->
+<section class="about-section" id="hakkimizda">
+  <div class="about-grid">
+    <div>
+      <div class="s-label">Hakkımızda</div>
+      <h2 class="s-title reveal">Yerli ve Milli<br><span class="hl">Stinga Teknolojileri</span></h2>
+      <p style="color:var(--muted);font-size:.96rem;line-height:1.78;margin-bottom:20px;">
+        Ülkemizin enerji sektöründe dışa bağımlılığı azaltmak, yerli kaynakları daha etkin kullanmak ve istihdamı artırmak amacıyla yola çıkan Stinga Enerji, yerli makine üretiminde üstün bir başarıya imza atmıştır.
+      </p>
+      <p style="color:var(--muted);font-size:.96rem;line-height:1.78;margin-bottom:36px;">
+        Kurucu Şenol Faik Özyaman liderliğinde geliştirilen "Yeni Teknoloji Yüksek Verimli Isı Jeneratörü" bugün 134 farklı ülkede patent belgesiyle korunmaktadır. Bağımsızlık ve kalkınma yolunda önemli bir adım olan yerli ve milli üretimde öncü rol üstleniyoruz.
+      </p>
+      <a href="#iletisim" class="btn-g">Daha Fazla Bilgi →</a>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px;">
+      <div class="info-card reveal">
+        <div class="ic-icon">🏆</div>
+        <div><div class="ic-title">Misyonumuz</div><div class="ic-body">Enerji sektöründe yerli ve milli teknolojilerle sürdürülebilir bir gelecek inşa etmek</div></div>
+      </div>
+      <div class="info-card reveal" style="transition-delay:.1s">
+        <div class="ic-icon">🔭</div>
+        <div><div class="ic-title">Vizyonumuz</div><div class="ic-body">Uluslararası arenada Türk mühendisliğini temsil eden öncü bir enerji şirketi olmak</div></div>
+      </div>
+      <div class="info-card reveal" style="transition-delay:.2s">
+        <div class="ic-icon">🔬</div>
+        <div><div class="ic-title">Ar-Ge Merkezimiz</div><div class="ic-body">Sürekli gelişim ve inovasyon odaklı araştırma-geliştirme faaliyetleri</div></div>
+      </div>
+      <div class="info-card reveal" style="transition-delay:.3s">
+        <div class="ic-icon">📜</div>
+        <div><div class="ic-title">Sertifikalarımız</div><div class="ic-body">RDM yeterlilik belgeleri, emisyon raporları ve uluslararası teknoloji sertifikaları</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ SERVICES ═══ -->
+<section id="hizmetler">
+  <div class="s-label">Hizmetlerimiz</div>
+  <h2 class="s-title reveal">Size Sunduğumuz<br><span class="hl">Hizmetler</span></h2>
+  <p class="s-desc">Endüstriyel ölçekte üretimden madenciliğe, aktif karbon üretiminden emisyonsuz enerji çözümlerine kadar geniş bir yelpazede hizmet sunuyoruz.</p>
+  <div class="svc-grid">
+    <div class="svc-card reveal">
+      <div class="svc-icon">🏭</div>
+      <h3>Endüstriyel Makine Üretimi</h3>
+      <p>Yerli ve milli teknolojilerle üretilen endüstriyel makineler. Stinga Enerji'nin özgün tasarım ve mühendislik kapasitesiyle üretilen yüksek verimli sistemler.</p>
+    </div>
+    <div class="svc-card reveal" style="transition-delay:.1s">
+      <div class="svc-icon">⛏️</div>
+      <h3>Madencilik Faaliyetleri</h3>
+      <p>Kırklareli'nin Pınarhisar ilçesindeki Poyralı köyünde öncü madencilik faaliyetleri. Sektöre yön veren çıkarım ve işleme teknolojileri.</p>
+    </div>
+    <div class="svc-card reveal" style="transition-delay:.2s">
+      <div class="svc-icon">🔬</div>
+      <h3>Stinga Aktif Karbon</h3>
+      <p>Stinga Teknolojileri kullanılarak üretilen yüksek standartlı aktif karbon. Su arıtma, hava filtrasyonu ve endüstriyel uygulamalar için özel formülasyonlar.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TECHNOLOGY ═══ -->
+<section class="tech-bg" id="teknoloji">
+  <div class="tech-grid">
+    <div>
+      <div class="s-label">Stinga Teknolojisi</div>
+      <h2 class="s-title reveal">Nedir<br><span class="hl">Stinga Teknolojisi?</span></h2>
+      <p style="color:var(--muted);font-size:.96rem;line-height:1.78;margin-bottom:26px;">
+        "Yeni Teknoloji Yüksek Verimli Isı Jeneratörü" — emisyonsuz yanma sağlayan, yanma sırasında tüm zehirli gazları yakan, kömür kalitesini ve kalorisini artıran devrimci bir Türk buluşu.
+      </p>
+      <div class="tech-tags">
+        <span class="tag">Emisyonsuz Yanma</span>
+        <span class="tag">Yüksek Verim</span>
+        <span class="tag">134 Ülke Patent</span>
+        <span class="tag">Bitümlü Şist</span>
+        <span class="tag">Kömür Zenginleştirme</span>
+        <span class="tag">Enerji Tasarrufu</span>
+        <span class="tag">Çevre Dostu</span>
+        <span class="tag">Yerli & Milli</span>
+      </div>
+      <a href="#iletisim" class="btn-g">Teknik Bilgi İste →</a>
+    </div>
+    <div class="tech-rows">
+      <div class="tech-row reveal"><div class="tr-icon">💧</div><div class="tr-title">Arıtma Çamuru Kurutma Teknolojisi</div><div class="tr-arrow">→</div></div>
+      <div class="tech-row reveal" style="transition-delay:.05s"><div class="tr-icon">🐄</div><div class="tr-title">Hayvansal Atık Kurutma Teknolojisi</div><div class="tr-arrow">→</div></div>
+      <div class="tech-row reveal" style="transition-delay:.1s"><div class="tr-icon">⚫</div><div class="tr-title">Kömür Kurutma ve Zenginleştirme</div><div class="tr-arrow">→</div></div>
+      <div class="tech-row reveal" style="transition-delay:.15s"><div class="tr-icon">🌊</div><div class="tr-title">Buhar Üretim Kazanları</div><div class="tr-arrow">→</div></div>
+      <div class="tech-row reveal" style="transition-delay:.2s"><div class="tr-icon">🌡️</div><div class="tr-title">Sıcak Su Üretim Kazanları</div><div class="tr-arrow">→</div></div>
+      <div class="tech-row reveal" style="transition-delay:.25s"><div class="tr-icon">💨</div><div class="tr-title">Sıcak Hava Üretim Kazanları</div><div class="tr-arrow">→</div></div>
+      <div class="tech-row reveal" style="transition-delay:.3s"><div class="tr-icon">♻️</div><div class="tr-title">Arıtma Çamuru Bertarafı & Enerji Üretimi</div><div class="tr-arrow">→</div></div>
+      <div class="tech-row reveal" style="transition-delay:.35s"><div class="tr-icon">⚡</div><div class="tr-title">Termik Santraller için Kömür Kurutma</div><div class="tr-arrow">→</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PROJECTS ═══ -->
+<section id="projeler">
+  <div class="s-label">Projelerimiz</div>
+  <h2 class="s-title reveal">Tamamlanmış<br><span class="hl">Projeler</span></h2>
+  <p class="s-desc">Stinga Teknolojileri ile hayata geçirilen, enerji sektörüne yön veren referans projelerimiz.</p>
+  <div class="proj-grid">
+    <div class="proj-card reveal">
+      <div class="proj-img">
+        <img src="https://www.stingaenerji.com/uploads/proje/large/MTY2MTRmN2I5MjE0NGM.jpg" alt="Çift Katlı Kurutma" onerror="this.parentElement.style.background='#1a2240';this.style.display='none'">
+        <div class="proj-overlay"></div>
+        <div class="proj-badge">Tamamlandı</div>
+      </div>
+      <div class="proj-body">
+        <h3>Stinga Çift Katlı Kurutma Sistemleri</h3>
+        <p>İki katlı verimlilik mimarisiyle tasarlanmış yüksek kapasiteli endüstriyel kurutma sistemi.</p>
+      </div>
+    </div>
+    <div class="proj-card reveal" style="transition-delay:.1s">
+      <div class="proj-img">
+        <img src="https://www.stingaenerji.com/uploads/proje/large/MTY2OGNkNTZjNjBjYTU.jpg" alt="Mobil Kurutma" onerror="this.parentElement.style.background='#1a2240';this.style.display='none'">
+        <div class="proj-overlay"></div>
+        <div class="proj-badge">Tamamlandı</div>
+      </div>
+      <div class="proj-body">
+        <h3>Stinga Mobil Kurutma Sistemleri</h3>
+        <p>Saha koşullarına adapte edilebilen, hızlı kurulum özellikli mobil endüstriyel kurutma çözümleri.</p>
+      </div>
+    </div>
+    <div class="proj-card reveal" style="transition-delay:.2s">
+      <div class="proj-img">
+        <img src="https://www.stingaenerji.com/uploads/proje/large/MTY2NzE1OTE3ODU3ZWQ.jpg" alt="Reaktör Üstü" onerror="this.parentElement.style.background='#1a2240';this.style.display='none'">
+        <div class="proj-overlay"></div>
+        <div class="proj-badge">Tamamlandı</div>
+      </div>
+      <div class="proj-body">
+        <h3>Stinga 1500 Reaktör Üstü Kurutma Sistemleri</h3>
+        <p>Reaktör entegreli 1500 serisi yüksek kapasiteli kurutma sistemi. Maksimum ısı geri kazanımı.</p>
+      </div>
+    </div>
+    <div class="proj-card reveal" style="transition-delay:.3s">
+      <div class="proj-img">
+        <img src="https://www.stingaenerji.com/uploads/proje/large/MTY2MTRlMGU4NDgxNzk.jpg" alt="Yüksek Isı Reaktörleri" onerror="this.parentElement.style.background='#1a2240';this.style.display='none'">
+        <div class="proj-overlay"></div>
+        <div class="proj-badge">Tamamlandı</div>
+      </div>
+      <div class="proj-body">
+        <h3>Stinga Yüksek Isı Reaktörleri</h3>
+        <p>Emisyonsuz yanma teknolojisiyle donatılmış ultra-verimli yüksek ısı reaktör sistemleri.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FAQ ═══ -->
+<section class="faq-bg" id="sss">
+  <div class="faq-layout">
+    <div>
+      <div class="s-label">SSS</div>
+      <h2 class="s-title reveal">Sıkça<br>Sorulan<br><span class="hl">Sorular</span></h2>
+      <p style="color:var(--muted);font-size:.88rem;line-height:1.75;margin-top:16px;">Stinga Enerji teknolojileri ve hizmetleri hakkında en çok merak edilen soruların yanıtları.</p>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-btn" onclick="toggleFaq(this)">Stinga Teknolojisi Nedir ve Nasıl Çalışır?<div class="faq-icon">+</div></button>
+        <div class="faq-ans">Şenol Faik Özyaman tarafından 15 yıllık Ar-Ge çalışması sonucu geliştirilen "Yeni Teknoloji Yüksek Verimli Isı Jeneratörü", emisyonsuz yanma sağlayan ve yanma sırasında tüm zehirli gazları da yakan devrimci bir sistemdir. Kömürlerin kalitesini ve kalorisini artırmakta, ekonomik olmayan bitümlü şistlerin de yakılmasına olanak tanımaktadır.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn" onclick="toggleFaq(this)">Stinga Aktif Karbon Nedir, Nerelerde Kullanılır?<div class="faq-icon">+</div></button>
+        <div class="faq-ans">Stinga Aktif Karbon, karbonun Stinga Teknolojileri ile aktifleştirilmesiyle elde edilen yüksek emici güçlü bir üründür. İçme suyu arıtımı, hava filtrasyonu, kimya sektörü, gıda ve ilaç üretimi başta olmak üzere pek çok endüstriyel alanda kullanılmaktadır.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn" onclick="toggleFaq(this)">134 Ülkede Patent Nasıl Alındı?<div class="faq-icon">+</div></button>
+        <div class="faq-ans">Yeni Teknoloji Yüksek Verimli Isı Jeneratörü ve ilişkili teknolojiler, özgün buluş niteliği taşıdığı için uluslararası patent başvuruları yapılmıştır. Bugün 134 farklı ülkede tescilli patentlerle korunan bu teknoloji, küresel enerji sektöründe yerini almıştır.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn" onclick="toggleFaq(this)">Fosil Yakıtların Faydaları Nelerdir?<div class="faq-icon">+</div></button>
+        <div class="faq-ans">Fosil yakıtlar yüksek enerji verimliliği, kolay erişilebilirlik ve mevcut altyapıyla uyumluluk açısından önemli avantajlar sunar. Stinga Teknolojisi ile fosil yakıtların çok daha temiz ve verimli yakılması mümkün hale gelmekte, çevresel etkileri minimize edilmektedir.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn" onclick="toggleFaq(this)">Karbon Ayak İzi Azaltmak İçin Ne Yapılıyor?<div class="faq-icon">+</div></button>
+        <div class="faq-ans">Stinga Enerji'nin emisyonsuz yanma teknolojisi, fosil yakıt kullanımından kaynaklanan sera gazı salımını köklü biçimde azaltır. Yanma sürecinde tüm zehirli gazlar tekrar yakılarak atmosfere salınım engellenir. Bu yaklaşım, mevcut altyapıya uyumlu şekilde karbon ayak izini minimize eder.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ NEWS ═══ -->
+<section id="haberler">
+  <div class="s-label">Blog & Haberler</div>
+  <h2 class="s-title reveal">Son<br><span class="hl">Haberler</span></h2>
+  <p class="s-desc">Stinga Enerji ve kurucusu Şenol Faik Özyaman hakkında basında çıkan haberler ve duyurular.</p>
+  <div class="news-grid">
+    <div class="news-card reveal">
+      <div class="news-img"><img src="https://www.stingaenerji.com/uploads/haberler/large/MTY2MTY2ZGYxNzJkOWE.png" alt="" onerror="this.parentElement.style.background='#1a2240';this.style.display='none'"></div>
+      <div class="news-body">
+        <div class="news-date">10 Nisan 2024</div>
+        <h3>Türkiye baktı Amerika kaptı!</h3>
+        <p>Şenol Faik Özyaman, özel bir teknoloji ile neredeyse bedavaya enerji üretti. Türkiye'de destek göremeyen Özyaman'a ABD vatandaşlık teklif etti.</p>
+        <a href="https://www.stingaenerji.com/tr/haber/turkiye-bakti-amerika-kapti-16" class="news-link" target="_blank">Devamını Oku →</a>
+      </div>
+    </div>
+    <div class="news-card reveal" style="transition-delay:.1s">
+      <div class="news-img"><img src="https://www.stingaenerji.com/uploads/haberler/large/MTY2MTY2YzlmMjRiZjQ.png" alt="" onerror="this.parentElement.style.background='#1a2240';this.style.display='none'"></div>
+      <div class="news-body">
+        <div class="news-date">10 Nisan 2024</div>
+        <h3>Taş'ı yakan kazan sistemi!</h3>
+        <p>Emisyonsuz yakma teknolojisine destek bulamayan Şenol Özyaman'a ABD'den vatandaşlık teklifi geldi.</p>
+        <a href="https://www.stingaenerji.com/tr/haber/tas-i-yakan-kazan-sistemi-15" class="news-link" target="_blank">Devamını Oku →</a>
+      </div>
+    </div>
+    <div class="news-card reveal" style="transition-delay:.2s">
+      <div class="news-img"><img src="https://www.stingaenerji.com/uploads/haberler/large/MTY2MTY2OWIxMGI4OTg.png" alt="" onerror="this.parentElement.style.background='#1a2240';this.style.display='none'"></div>
+      <div class="news-body">
+        <div class="news-date">10 Nisan 2024</div>
+        <h3>Adı Şenol Faik Özyaman, iddiası hayalleri zorlar nitelikte!</h3>
+        <p>STİNGA teknolojisi nedir? 15 yıllık Ar-Ge çalışması sonucu geliştirilen %100 yerli ve milli bir teknolojidir.</p>
+        <a href="https://www.stingaenerji.com/tr/haber/adi-senol-faik-ozyaman-iddiasi-ise-hayalleri-zorlar-nitelikte-13" class="news-link" target="_blank">Devamını Oku →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CONTACT ═══ -->
+<section class="contact-bg" id="iletisim">
+  <div class="s-label">İletişim</div>
+  <h2 class="s-title reveal">Bize<br><span class="hl">Ulaşın</span></h2>
+  <p class="s-desc">Ürün ve hizmetlerimiz hakkında bilgi almak veya iş birliği fırsatları görüşmek için bizimle iletişime geçin.</p>
+  <div class="contact-layout">
+    <div class="contact-cards">
+      <div class="cc"><div class="cc-icon">📍</div><div><div class="cc-lbl">Adres</div><div class="cc-val">Cumhuriyet Mh. D-100 Karayolu Cd.<br>İstanbul Outlet Park AVM No:374/63<br>Büyükçekmece / İstanbul</div></div></div>
+      <div class="cc"><div class="cc-icon">📞</div><div><div class="cc-lbl">Telefon</div><div class="cc-val">+90 212 872 23 57</div></div></div>
+      <div class="cc"><div class="cc-icon">✉️</div><div><div class="cc-lbl">E-posta</div><div class="cc-val">info@stinga.biz</div></div></div>
+      <div class="cc"><div class="cc-icon">𝕏</div><div><div class="cc-lbl">Twitter / X</div><div class="cc-val">@StingaEnerji</div></div></div>
+    </div>
+    <form class="contact-form" onsubmit="handleForm(event)">
+      <div class="form-row">
+        <input type="text" class="fi" placeholder="Adınız">
+        <input type="text" class="fi" placeholder="Soyadınız">
+      </div>
+      <input type="email" class="fi" placeholder="E-posta Adresiniz">
+      <input type="text" class="fi" placeholder="Konu">
+      <textarea class="fa" placeholder="Mesajınız..."></textarea>
+      <button type="submit" class="btn-g" style="justify-content:center;">Mesaj Gönder →</button>
+    </form>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="ft-grid">
+    <div class="ft-brand">
+      <a href="#" class="nav-logo" style="display:inline-flex;">
+        <img src="logo.png" alt="Stinga">
+        <div><div class="nav-logo-text">STİNGA</div><div class="nav-logo-sub">Enerji A.Ş.</div></div>
+      </a>
+      <p>Ülkemizin enerji sektöründe yerli ve milli teknolojilerin öncüsü. 134 ülkede patentli Stinga Teknolojileri ile geleceği bugünden inşa ediyoruz.</p>
+      <div class="socials">
+        <a href="https://x.com/StingaEnerji" class="soc" target="_blank">𝕏</a>
+        <a href="https://www.youtube.com/watch?v=pUauMTvTRXM" class="soc" target="_blank">▶</a>
+      </div>
+    </div>
+    <div class="ft-col">
+      <h4>Hizmetler</h4>
+      <ul>
+        <li><a href="#">Endüstriyel Makine Üretimi</a></li>
+        <li><a href="#">Madencilik Faaliyetleri</a></li>
+        <li><a href="#">Aktif Karbon Üretimi</a></li>
+        <li><a href="#">Kazan Teknolojileri</a></li>
+        <li><a href="#">Kurutma Teknolojisi</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h4>Kurumsal</h4>
+      <ul>
+        <li><a href="#">Hakkımızda</a></li>
+        <li><a href="#">Misyon & Vizyon</a></li>
+        <li><a href="#">Ar-Ge</a></li>
+        <li><a href="#">Basında Biz</a></li>
+        <li><a href="#">İnsan Kaynakları</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h4>Yasal</h4>
+      <ul>
+        <li><a href="#">KVKK Bildirimi</a></li>
+        <li><a href="#">Gizlilik Politikası</a></li>
+        <li><a href="#">Kalite Politikası</a></li>
+        <li><a href="#">Çerez Politikası</a></li>
+        <li><a href="#">İletişim</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="ft-bottom">
+    <span>© 2024 Stinga Enerji A.Ş. Tüm hakları saklıdır.</span>
+    <span>Büyükçekmece, İstanbul</span>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.08, rootMargin: '0px 0px -36px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Nav scroll class
+  window.addEventListener('scroll', () => {
+    document.getElementById('nav').classList.toggle('scrolled', scrollY > 40);
+  });
+
+  // FAQ
+  function toggleFaq(btn) {
+    const item = btn.closest('.faq-item');
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!wasOpen) item.classList.add('open');
+  }
+
+  // Mobile nav
+  function toggleMenu() {
+    const ul = document.querySelector('.nav-links');
+    const open = ul.style.display === 'flex';
+    ul.style.cssText = open ? 'display:none' :
+      'display:flex;flex-direction:column;position:fixed;top:74px;left:0;right:0;background:rgba(14,19,42,.97);padding:18px 4vw;border-bottom:1px solid rgba(255,255,255,.07);gap:3px;z-index:199;backdrop-filter:blur(20px)';
+  }
+
+  // Form
+  function handleForm(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('[type=submit]');
+    btn.textContent = '✓ Mesajınız Gönderildi!';
+    btn.style.background = '#0d6647';
+    setTimeout(() => { btn.textContent = 'Mesaj Gönder →'; btn.style.background = ''; }, 3000);
+  }
+</script>
+</body>
+</html>
