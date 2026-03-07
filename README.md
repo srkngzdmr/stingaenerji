@@ -1,2 +1,0 @@
-# stingaenerji
-Web Tasarım
